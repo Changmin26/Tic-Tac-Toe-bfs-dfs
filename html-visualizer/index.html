@@ -1,31 +1,45 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
-  </head>
-  <body>
-    <table class="board">
-      <tr>
-        <td class="00"></td>
-        <td class="01"></td>
-        <td class="02"></td>
-      </tr>
-      <tr>
-        <td class="10"></td>
-        <td class="11"></td>
-        <td class="12"></td>
-      </tr>
-      <tr>
-        <td class="20"></td>
-        <td class="21"></td>
-        <td class="22"></td>
-      </tr>
-    </table>
-    <button class="strbtn">start</button>
-    <button>Restart</button>
-    <script type="module" src="index.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe | CISC 3130</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="search.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Tic-Tac-Toe</h1>
+    <p>CISC 3130 — Homework 5</p>
+    <p id="status" role="status">Press Start to play.</p>
+    <div class="board" aria-label="Tic-Tac-Toe board">
+      <button class="square" aria-label="Row 1, column 1: empty"></button>
+      <button class="square" aria-label="Row 1, column 2: empty"></button>
+      <button class="square" aria-label="Row 1, column 3: empty"></button>
+      <button class="square" aria-label="Row 2, column 1: empty"></button>
+      <button class="square" aria-label="Row 2, column 2: empty"></button>
+      <button class="square" aria-label="Row 2, column 3: empty"></button>
+      <button class="square" aria-label="Row 3, column 1: empty"></button>
+      <button class="square" aria-label="Row 3, column 2: empty"></button>
+      <button class="square" aria-label="Row 3, column 3: empty"></button>
+    </div>
+    <div class="controls">
+      <button id="start">Start</button>
+      <button id="restart">Restart</button>
+      <button id="undo">Undo</button>
+    </div>
+    <h2>Scoreboard</h2>
+    <p>X wins: <span id="score-x">0</span> · O wins: <span id="score-o">0</span> · Draws: <span id="score-draw">0</span></p>
+    <button id="reset-scores">Reset Scores</button>
+    <h2>Board search</h2>
+    <p>Search all possible continuations from the current board.</p>
+    <button id="run-bfs">Run BFS</button>
+    <button id="run-dfs">Run DFS</button>
+    <div aria-live="polite">
+      <p id="bfs-result">BFS: not run</p>
+      <p id="dfs-result">DFS: not run</p>
+    </div>
+  </main>
+</body>
 </html>
